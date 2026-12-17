@@ -1,4 +1,4 @@
-# CADENCE 0.4.0 — Tauri + Rust migration preview
+# CADENCE 1.0 — Tauri + Rust migration preview
 
 This build keeps the existing CADENCE HTML/CSS/JavaScript interface and replaces the Electron desktop shell with Tauri 2 and a Rust backend.
 
