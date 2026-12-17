@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d17"><title>CADENCE</title><link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">CADENCE</div><div class="brand-sub">YOUR PERSONAL SOUNDTRACK</div></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <button class="nav active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav" data-page="library"><span>▤</span> Library</button>
+        <button class="nav" data-page="playlists"><span>▧</span> Playlists</button>
+      </nav>
+      <div class="side-label collection-label">YOUR SPACE</div>
+      <nav>
+        <button class="nav" data-page="account"><span>◉</span> Account Centre</button>
+        <button class="nav" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="orbit">✧</div><p>Every star has<br> a rhythm.</p><span>LOCAL LIBRARY MODE</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="crumb" id="crumb">YOUR SPACE <span>/</span> HOME</div><div class="top-actions"><label class="search"><span>⌕</span><input id="search" placeholder="Search your music..." autocomplete="off"></label><button class="avatar" title="Account">✦</button></div></header>
+      <section class="page active" id="page-home">
+        <div class="hero"><div class="hero-stars">✦　 ·　 ✧　　　 ·　✦</div><div class="eyebrow">WELCOME TO YOUR UNIVERSE</div><h1>Your music.<br><em>Your constellation.</em></h1><p>A quiet place for every song that means something.</p><div class="hero-actions"><button class="primary" id="heroAdd">＋ Add music</button><button class="secondary" data-goto="library">Explore library <span>↗</span></button></div><div class="hero-orb"></div></div>
+        <div class="section-head"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Recently played</h2></div><button class="text-btn" data-goto="library">View library ↗</button></div>
+        <div class="recent-grid" id="recentGrid"><div class="empty-card"><div class="empty-icon">♫</div><strong>Your next favourite is waiting.</strong><span>Add a few tracks to begin.</span><button class="text-btn" id="emptyAdd">＋ Import music</button></div></div>
+        <div class="section-head lower"><div><div class="eyebrow">A LITTLE MORE YOU</div><h2>Your favourites</h2></div></div>
+        <div class="fav-strip" id="favStrip"><span class="muted">Favourite tracks will appear here when you tap the ☆ beside a song.</span></div>
+      </section>
+      <section class="page" id="page-library">
+        <div class="page-title-row"><div><div class="eyebrow">ALL THE SOUNDS YOU KEEP</div><h1>Your library</h1><p class="muted">A home for your local music collection.</p></div><div class="button-row"><button class="secondary" id="addFiles">＋ Add files</button><button class="primary" id="addFolder">＋ Scan folder</button></div></div>
+        <div class="library-tools"><div class="library-count" id="trackCount">0 TRACKS</div><div class="tool-right"><select id="sort"><option value="added">Recently added</option><option value="title">Title</option><option value="artist">Artist</option><option value="album">Album</option></select><div class="view-toggle"><button class="selected" id="listView" title="List view">☷</button><button id="gridView" title="Grid view">▦</button></div></div></div>
+        <div class="track-grid" id="trackGrid"></div><div class="track-table-wrap" id="trackTableWrap"><table class="track-table"><thead><tr><th>#</th><th>TITLE</th><th>ALBUM</th><th>DATE ADDED</th><th></th></tr></thead><tbody id="trackRows"><tr><td colspan="5" class="table-empty">Your library is quiet for now. Add music to get started.</td></tr></tbody></table></div>
+      </section>
+      <section class="page" id="page-playlists"><div class="page-title-row"><div><div class="eyebrow">SOUNDTRACKS FOR YOUR MOMENTS</div><h1>Playlists</h1><p class="muted">Gather songs into little worlds of their own.</p></div><button class="primary" id="newPlaylist">＋ New playlist</button></div><div class="playlist-grid" id="playlistGrid"><div class="empty-card"><div class="empty-icon">▧</div><strong>No playlists yet.</strong><span>Create one for a mood, memory, or moment.</span><button class="text-btn" id="emptyPlaylist">＋ Create playlist</button></div></div><div class="playlist-detail" id="playlistDetail" hidden></div></section>
+      <section class="page" id="page-account"><div class="page-title-row"><div><div class="eyebrow">THE RECORD OF YOUR JOURNEY</div><h1>Account Centre</h1><p class="muted">Your listening life, gathered in one place.</p></div></div><div class="identity-card"><div class="identity-symbol">✦</div><div><div class="eyebrow">CONSTELLATION IDENTITY · PREVIEW</div><h2>The story is still being written.</h2><p>Google sign-in and the constellation questionnaire will arrive in a later build.</p></div></div><div class="stats-grid"><div class="stat-card"><span>TRACKS IN LIBRARY</span><strong id="statTracks">0</strong></div><div class="stat-card"><span>FAVOURITE TRACKS</span><strong id="statFavs">0</strong></div><div class="stat-card"><span>PLAYLISTS CREATED</span><strong id="statPlaylists">0</strong></div><div class="stat-card"><span>LISTENING TIME</span><strong id="statTime">0 min</strong></div></div><div class="notice-card"><span>✧</span><div><strong>Local listening stats</strong><p>Stats in this preview are stored on this device. Account sync will be added after the core player is tested.</p></div></div></section>
+      <section class="page" id="page-settings"><div class="page-title-row"><div><div class="eyebrow">MAKE THIS SPACE YOURS</div><h1>Settings</h1><p class="muted">A few ways to shape your listening experience.</p></div></div><div class="settings-list"><div class="setting-row"><div><strong>Remember playback session</strong><p>Restore your last track and position when CADENCE opens.</p></div><label class="switch"><input type="checkbox" id="remember" checked><span></span></label></div><div class="setting-row"><div><strong>Color vision mode</strong><p>Use a higher-contrast palette for clearer controls.</p></div><label class="switch"><input type="checkbox" id="colorVision"><span></span></label></div><div class="setting-row"><div><strong>Start CADENCE with Windows</strong><p>Planned setting. Startup integration is not active in this preview.</p></div><label class="switch disabled"><input type="checkbox" disabled><span></span></label></div><div class="setting-row"><div><strong>Connected services</strong><p>Spotify and YouTube Music integrations are coming later.</p></div><span class="coming">COMING LATER</span></div><div class="setting-row"><div><strong>Notifications</strong><p>CADENCE will use in-app notices only, never Windows toast notifications.</p></div><span class="coming">IN-APP ONLY</span></div></div></section>
+    </main>
+    <footer class="player"><div class="now-playing"><div class="cover" id="playerCover">♫</div><div class="song-meta"><strong id="playerTitle">Nothing playing</strong><span id="playerArtist">Choose a track from your library</span></div><button class="like-btn" id="likeCurrent" title="Add to favourites">☆</button></div><div class="player-center"><div class="controls"><button id="shuffle" title="Shuffle">⤨</button><button id="previous" title="Previous">|◀</button><button class="play-btn" id="playPause" title="Play">▶</button><button id="next" title="Next">▶|</button><button id="repeat" title="Repeat">↻</button></div><div class="progress-line"><span id="elapsed">0:00</span><input type="range" id="seek" min="0" max="1000" value="0"><span id="duration">0:00</span></div></div><div class="player-extra"><button id="queueToggle" title="Queue">☷</button><button id="lyricsToggle" title="Lyrics">▤</button><span class="volume-icon">◖</span><input type="range" id="volume" min="0" max="1" step="0.01" value="0.8"></div></footer>
+  </div>
+  <div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="modalClose">×</button><div class="eyebrow" id="modalEyebrow">NEW PLAYLIST</div><h2 id="modalTitle">Give it a name.</h2><input id="modalInput" placeholder="A name for this collection"><div class="modal-actions"><button class="secondary" id="modalCancel">Cancel</button><button class="primary" id="modalConfirm">Create</button></div></div></div>
+  <div class="side-panel" id="sidePanel"><div class="panel-head"><div><div class="eyebrow" id="panelEyebrow">UP NEXT</div><h2 id="panelTitle">Queue</h2></div><button id="panelClose">×</button></div><div id="panelContent" class="panel-content"></div></div>
+  <div class="toast" id="toast"></div><audio id="audio"></audio><script type="module" src="/src/app.js"></script>
+</body></html>

@@ -1,55 +1,54 @@
-# CADENCE — Windows desktop preview (v0.1.0)
+# CADENCE 0.4.0 — Tauri + Rust migration preview
 
-**Your music. Your constellation. Your story.**
+This build keeps the existing CADENCE HTML/CSS/JavaScript interface and replaces the Electron desktop shell with Tauri 2 and a Rust backend.
 
-This is the first test build of CADENCE, an Electron desktop music player. It is intentionally a local-library-first preview so the core experience can be tested before adding account and streaming-service integrations.
+## Before you start (Windows)
 
-## Run it on Windows
+Install these prerequisites:
 
-1. Install **Node.js LTS** from https://nodejs.org/ (the installer includes npm).
-2. Extract this folder somewhere convenient.
-3. Open the extracted `cadence` folder in File Explorer.
-4. Click the address bar, type `cmd`, and press Enter.
-5. Run:
+1. **Rust stable** using rustup: https://www.rust-lang.org/tools/install
+2. **Microsoft C++ Build Tools** (Visual Studio Build Tools) with the *Desktop development with C++* workload.
+3. **WebView2 Runtime**: https://developer.microsoft.com/microsoft-edge/webview2/
+4. **Node.js LTS**: https://nodejs.org/
 
-   ```bash
-   npm install
-   npm start
-   ```
+Restart the terminal after installing Rust and Build Tools. Check the tools:
 
-CADENCE will open as a desktop app. Use **Library → Add files** or **Scan folder** to import audio from your PC.
+```powershell
+rustc --version
+cargo --version
+node --version
+npm --version
+```
+
+## Run CADENCE
+
+Open this folder in PowerShell and run:
+
+```powershell
+npm install
+npm run tauri dev
+```
+
+The first Rust build can take several minutes because Cargo downloads and compiles dependencies.
 
 ## Build a Windows installer
 
-On a Windows PC, from this folder run:
-
-```bash
-npm install
-npm run dist
+```powershell
+npm run tauri build
 ```
 
-The installer will be created in `release/` as a Windows setup executable. This source package has not been code-signed.
+The installer will be generated under `src-tauri/target/release/bundle/nsis/`.
 
-## What works in this preview
+## What's migrated in this preview
 
-- CADENCE dark, midnight-blue desktop interface
-- Import individual local audio files or scan a folder (including subfolders)
-- Basic playback, seek, volume, previous/next, shuffle and repeat
-- Search and sort the library by title, artist, album or date added
-- Favourite tracks and a basic manual queue
-- Create playlist containers
-- Account Centre preview with local library/favourite/playlist counts and listening-time counter
-- Color Vision Mode toggle
-- Local browser storage for the preview's library records and preferences
-- In-app notices only; no Windows toast notifications are implemented
+- Tauri 2 desktop window replaces Electron's BrowserWindow.
+- Native file selection uses the Tauri dialog plugin.
+- Recursive folder scanning runs in Rust.
+- The existing frontend, localStorage library, playlists, and HTML audio playback are retained.
+- Original Electron `main.js`, `preload.js`, and `package.json` are preserved in `electron-backup/`.
 
-## Not implemented yet (clearly marked in the app)
+## Important preview limitations
 
-Google sign-in and constellation questionnaire; Spotify and YouTube Music account connections; cloud sync and backups; friends/social features; synchronized lyrics providers and lyrics import; full playlist track assignment/editing; Windows media keys/system tray/startup integration; automatic updates; advanced audio output/device controls; album-art metadata extraction and colour-adaptive theming.
+This is the first migration scaffold, not a completed native audio-engine rewrite. Playback still uses the WebView's HTML audio element and the existing browser-supported codecs. The Rust audio engine, Windows media-key integration, output-device selection, native metadata scanning, and service integrations have not been migrated yet.
 
-## Notes
-
-- CADENCE stores preview library records in local app storage. Imported songs remain in their original folders; CADENCE does not copy or modify the audio files.
-- Supported playback formats depend on the codecs available in the Chromium/Electron runtime on the test PC. MP3, WAV, and common AAC/M4A files are the best initial test cases. FLAC/OGG/Opus/WMA/AIFF support can vary.
-- Spotify and YouTube Music are not bundled or scraped. Integrations will use supported official mechanisms and service limitations.
-- This is an early preview, not a finished release. Please report crashes, layout issues, unsupported formats, and the behaviour you want changed.
+If you want to return to the old Electron preview, the original Electron entry files are in `electron-backup/`. The app source itself is kept in `src/`.

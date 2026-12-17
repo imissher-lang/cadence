@@ -1,0 +1,27 @@
+CADENCE combined preview build
+
+This is an UNVERIFIED source build. It has not been compiled or run on Windows in this environment.
+
+Included in this preview:
+- Existing Tauri 2 / Rust backend and local audio library foundation preserved.
+- Playlist detail view now includes Play All, Shuffle, per-track Play and Remove controls.
+- Settings reorganized into categories: Appearance, Playback & Audio, Queue, Library, Lyrics, Notifications, App Behaviour, Connected Services and Updates.
+- Added selectable color-vision profile labels (Normal, Protanopia, Deuteranopia, Tritanopia, High contrast) and high-contrast toggle. Note: full per-type color remapping/simulation is not yet implemented; the current mode mainly increases contrast.
+- Account Centre preview now shows local listening totals, source placeholders, top artist from recorded play history, and recent listening history.
+- Empty-state panels use the new CADENCE landscape artwork.
+- Preferences are locally persisted where implemented.
+
+Not implemented / not connected in this preview:
+- Google OAuth/sign-in, constellation questionnaire/reveal, cloud sync and backups.
+- Spotify and YouTube Music integrations; their stats remain placeholders.
+- Windows startup/tray integration, update service, notification centre and friends/social features.
+- Real crossfade, gapless, volume normalization, sleep timer, playback-speed engine, synced lyrics and service-specific output-device switching.
+- Library folder monitoring/scheduled scanning and full duplicate management.
+
+Build on Windows:
+1. Extract the ZIP.
+2. Open the extracted `V 1.0` folder in PowerShell.
+3. Run `npm install`.
+4. Run `npm run tauri dev`.
+
+If Rust/MSVC prerequisites are already installed from the previous setup, they should remain usable. Keep your previous project folder as a backup until this preview has been tested.
